@@ -65,8 +65,9 @@
     .live-head { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; margin-bottom: var(--space-5); }
     .live-head b { font-size: var(--text-lg); }
     .live-head .spacer { flex: 1; }
-    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
-    @media (max-width: 760px) { .grid, .kpis { grid-template-columns: 1fr; } }
+    .grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: var(--space-6); }
+    .grid > * { min-width: 0; }  /* the end-of-call JSON <pre> must scroll inside its column, not widen it */
+    @media (max-width: 760px) { .grid, .kpis { grid-template-columns: minmax(0,1fr); } }
     .slots { list-style: none; margin: 0 0 var(--space-6); padding: 0; display: grid; gap: var(--space-2); }
     .slots li { display: flex; align-items: center; gap: var(--space-3); padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-page); border: 1px solid var(--border-2); font-size: var(--text-sm); }
     .slots li .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ink-300); flex: none; }
